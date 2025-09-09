@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigiKraft - Secure File Storage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="home.css">
+     <link rel="stylesheet" href="home.js">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Navbar -->
+    <header class="navbar">
+        <div class="logo">
+              <img src="c:/Users/Admin/Downloads/4th_logo-removebg-preview.png" alt="DigiKraft Logo">
+            <h1>DigiKraft</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="loginpage.html">Login</a></li>
+                <li><a href="registerpage.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    
+    <!-- Hero Slideshow -->
+<section class="slideshow">
+    <div class="slides fade">
+    <img src="images/new00.jpg" alt="Slide 1">
+    </div>
+    
+    <div class="slides fade">
+        <img src="images/new0.jpg" alt="Slide 3">
+    </div>
+    <div class="slides fade">
+        <img src="images/new1.jpg" alt="Slide 4">
+    </div>
+    <div class="slides fade">
+        <img src="images/new2.jpg" alt="Slide 5">
+    </div>
+    
+    <!-- Next and previous buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</section>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Secure Your Digital Life with <span>DigiKraft</span></h1>
+    <p>The simplest and most secure way to store, manage, and share your important documents and files.</p>
+    <div class="hero-buttons">
+      <a href="loginpage.html" class="btn-primary">Get Started Now</a>
+      <a href="registerpage.html" class="btn-secondary">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="mainlogo2.png" alt="DigiKraft Logo">
+  </div>
+</section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <h2>Why Choose DigiKraft?</h2>
+        <div class="features-container">
+            <div class="feature-card">
+                <i class="fas fa-lock icon"></i>
+                <h3>End-to-End Encryption</h3>
+                <p>Your files are encrypted from the moment you upload them, ensuring complete privacy.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-cloud-upload-alt icon"></i>
+                <h3>Blazing Fast Uploads</h3>
+                <p>Experience lightning-fast speeds, even with large files. No more waiting.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-users icon"></i>
+                <h3>Easy Collaboration</h3>
+                <p>Securely share files and folders with others, and manage access with ease.</p>
+            </div>
+            <div class="feature-card">
+                <i class="fas fa-mobile-alt icon"></i>
+                <h3>Access Anywhere</h3>
+                <p>Access your files from any device, anywhere in the world. Your data is always with you.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="term.html">Terms of Service</a>
+                <a href="privacy.html">Privacy Policy</a>
+                <a href="contact.html">Contact Us</a>
+            </div>
+            <p>&copy; 2025 DigiKraft. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- JS for Slideshow -->
+    <script>
+let slideIndex = 0;
+let slideTimer;
+
+showSlides();
+
+function showSlides() {
+    let i;
+    let slides = document.getElementsByClassName("slides");
+    for (i = 0; i < slides.length; i++) {
+        slides[i].style.display = "none";  
+    }
+    slideIndex++;
+    if (slideIndex > slides.length) {slideIndex = 1}    
+    slides[slideIndex-1].style.display = "block";  
+    slideTimer = setTimeout(showSlides, 3000); // Auto change every 3 sec
+}
+
+// Next/Prev Controls
+function plusSlides(n) {
+    clearTimeout(slideTimer); // stop auto
+    slideIndex += n-1;
+    if (slideIndex < 0) { slideIndex = document.getElementsByClassName("slides").length - 1; }
+    showSlides();
+}
+</script>
+
+</body>
+</html>

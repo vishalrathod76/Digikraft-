@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiKraft - Your Files</title>
+  <link rel="stylesheet" href="mainhomeshwofile.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<header class="navbar">
+        <div class="logo">
+              <img src="c:/Users/Admin/Downloads/4th_logo-removebg-preview.png" alt="DigiKraft Logo">
+            <h1>DigiKraft</h1>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="features.html">Features</a></li>
+                <li><a href="loginpage.html">Login</a></li>
+                <li><a href="registerpage.html">Register</a></li>
+            </ul>
+        </nav>
+    </header>
+
+<section class="slideshow">
+    <div class="slides fade">
+    <img src="images/new00.jpg" alt="Slide 1">
+    </div>
+    
+    <div class="slides fade">
+        <img src="images/new0.jpg" alt="Slide 3">
+    </div>
+    <div class="slides fade">
+        <img src="images/new1.jpg" alt="Slide 4">
+    </div>
+    <div class="slides fade">
+        <img src="images/new2.jpg" alt="Slide 5">
+    </div>
+    
+    <!-- Next and previous buttons -->
+    <a class="prev" onclick="plusSlides(-1)">&#10094;</a>
+    <a class="next" onclick="plusSlides(1)">&#10095;</a>
+</section>
+
+
+
+    <div class="main-pass">
+        <h1>Secure Your Digital Life with <span>DigiKraft</span></h1>
+        <p>Enter Your Current Password & viwe your Documents</p>         
+        <form id="Curect-pass">
+          
+          <div class="show-input">
+            <input type="password" id="password" placeholder="Password " required>
+            <i class="             fa fa-lock"></i>
+          </div>
+         <div class="show-buttons">
+             <!-- <a href="showfile.html" class="btn-primary">view your Documents</a>-->
+         <button type="submit">view your Documents</button>
+       </div>
+        </form>
+        <div class="Show-links">
+          <a href="forgetpage.html">Forgot Password?</a> |
+          </div>
+      </div>
+
+  <!-- Footer -->
+  <footer>&copy; 2025 DigiKraft. All Rights Reserved.</footer>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("http://127.0.0.1:5000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      alert(data.message);
+      if(data.message === "Login Successful"){
+          sessionStorage.setItem("userEmail", document.getElementById("email").value);
+          window.location.href = "mainhome.html";  
+      }
+    })
+    .catch(err => console.error(err));
+});
+</script>
+
+</body>
+</html>

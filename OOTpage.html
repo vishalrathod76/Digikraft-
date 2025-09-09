@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DigiKraft OTP Verification</title>
+  <link rel="stylesheet" href="OOTpage.css">
+</head>
+<body>
+
+  <!-- Header with logo -->
+  <header>
+      <div class="logo">
+      <img src="c:\Users\Admin\Downloads\4th_logo-removebg-preview.png" alt="DigiKraft Logo">
+      <h1>DigiKraft</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="loginpage.html " >Login</a></li>
+        <li><a href="registerpage.html " >Register</a></li>
+      </ul>
+    </nav>
+</header>
+
+
+
+
+  <div class="otp-container">
+    <div class="otp-box">
+      <h2>OTP Verification</h2>
+      <p>Enter the OTP sent to your mobile here</p>
+
+      <form onsubmit="return verifyOTP()">
+        <div class="otp-inputs">
+          <input type="text" maxlength="1" required>
+          <input type="text" maxlength="1" required>
+          <input type="text" maxlength="1" required>
+          <input type="text" maxlength="1" required>
+          <input type="text" maxlength="1" required>
+          <input type="text" maxlength="1" required>
+        </div>
+
+        <button type="submit">Verify OTP</button>
+      </form>
+
+      <p class="resend">Did you not receive the OTP? <a href="registerpage.html">Send again</a></p>
+    </div>
+  </div>
+
+  <footer>
+    latest Unique © DigiKraft 2025
+  </footer>
+
+  <script>
+    function verifyOTP() {
+      alert("OTP OTP has been verified successfully!");
+      window.location.href = "home.html"; 
+      return false;
+    }
+  </script>
+
+</body>
+</html>

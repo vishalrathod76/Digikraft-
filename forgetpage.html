@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Forgot Password - DigiKraft</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body {
+      background-color: #eee8e6;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .container {
+      background-color: white;
+      border-radius: 20px;
+      width: 400px;
+      padding: 30px 40px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h2 {
+      margin-bottom: 20px;
+      color: #FFC107;
+    }
+    .icon-input {
+      position: relative;
+      width: 100%;
+      margin-bottom: 15px;
+    }
+    .icon-input input {
+      width: 100%;
+      padding: 12px;
+      padding-right: 35px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+    }
+    .icon-input i {
+      position: absolute;
+      top: 12px;
+      right: 10px;
+      color: #999;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #f8b230;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      color: white;
+      margin-top: 10px;
+    }
+    .hidden {
+      display: none;
+    }
+    .message {
+      color: red;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Forgot Password</h2>
+
+    <form id="verifyForm" onsubmit="return verifyUser()">
+      <div class="message" id="errorMsg"></div>
+
+      <div class="icon-input">
+        <input type="email" id="email" placeholder="Enter your email" required />
+        <i class="fa fa-envelope"></i>
+      </div>
+
+      <div class="icon-input">
+        <input type="date" id="dob" required />
+        <i class="fa fa-calendar"></i>
+      </div>
+
+      <button type="submit">Verify</button>
+    </form>
+
+    <form id="resetForm" class="hidden" onsubmit="return resetPassword()">
+      <div class="icon-input">
+        <input type="password" id="newPassword" placeholder="New Password" required aria-label="[@]" />
+        <i class="fa fa-lock"></i>
+      </div>
+      <div class="icon-input">
+        <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+        <i class="fa fa-lock"></i>
+      </div>
+      <button type="submit">Reset Password</button>
+    </form>
+  </div>
+
+  <script>
+    function verifyUser() {
+    const emailInput = document.getElementById('email').value.trim();
+    const dobInput = document.getElementById('dob').value;
+    const errorMsg = document.getElementById('errorMsg');
+    errorMsg.textContent = "";
+
+    fetch("http://127.0.0.1:5000/verify_user", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: emailInput, dob: dobInput})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success") {
+            document.getElementById('verifyForm').classList.add('hidden');
+            document.getElementById('resetForm').classList.remove('hidden');
+            // Save email for password reset
+            document.getElementById('resetForm').dataset.email = emailInput;
+        } else {
+            errorMsg.textContent = "Email or Date of Birth is incorrect.";
+        }
+    })
+    .catch(err => console.error(err));
+
+    return false;
+}
+
+function resetPassword() {
+    const newPass = document.getElementById('newPassword').value;
+    const confirmPass = document.getElementById('confirmPassword').value;
+    const email = document.getElementById('resetForm').dataset.email;
+
+    if(newPass !== confirmPass) {
+        alert("Passwords do not match!");
+        return false;
+    }
+
+    fetch("http://127.0.0.1:5000/reset_password", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({email: email, password: newPass})
+    })
+    .then(res => res.json())
+    .then(data => {
+        if(data.status === "success") {
+            alert("Password reset successful! Please login.");
+            window.location.href = "mainhome.html";
+        }
+    })
+    .catch(err => console.error(err));
+
+    return false;
+}
+
+  </script>
+
+</body>
+</html>

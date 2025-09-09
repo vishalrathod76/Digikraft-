@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>DigiKraft Login</title>
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <!-- CSS -->
+  <style>
+    *{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+    body{background:#eee8e6; min-height:100vh; display:flex; flex-direction:column;}
+
+    /* Header (Home page style) */
+    header.navbar{width:100%; background:#fff; display:flex; justify-content:space-between; align-items:center; padding:10px 40px; box-shadow:0 2px 6px rgba(0,0,0,0.1);}
+    header .logo{display:flex; align-items:center; gap:10px;}
+    header .logo img{height:50px;}
+    header .logo h1{font-size:24px; color:#333;}
+    header nav ul{list-style:none; display:flex; gap:20px;}
+    header nav ul li a{text-decoration:none; font-weight:600; color:#333; transition:0.3s;}
+    header nav ul li a:hover{color:#FFC107;}
+
+    /* Main Container */
+    .login-wrapper{flex:1; display:flex; justify-content:center; align-items:center;}
+    .login-container{background:#fff; border-radius:20px; width:800px; height:500px; display:flex; overflow:hidden; box-shadow:0 0 20px rgba(0,0,0,0.1);}
+
+    /* Left Panel */
+    .left-panel{width:50%; display:flex; justify-content:center; align-items:center; flex-direction:column; padding:20px;}
+    .left-panel img{width:250px; margin-bottom:20px;}
+    .left-panel h2{margin-bottom:10px; color:#333;}
+    .left-panel p{font-size:14px; color:#666; text-align:center;}
+
+    /* Right Panel */
+    .right-panel{width:50%; background:#FFC107; color:#fff; display:flex; justify-content:center; align-items:center; flex-direction:column; padding:40px;}
+    .right-panel h2{margin-bottom:25px;}
+    .icon-input{position:relative; width:80%;}
+    .icon-input input{width:100%; padding:12px; padding-right:35px; margin-bottom:15px; border:none; border-radius:8px; font-size:15px;}
+    .icon-input i{position:absolute; top:12px; right:10px; color:#999;}
+    .right-panel button{width:80%; padding:12px; background:#fff; color:#333; border:none; border-radius:8px; font-size:16px; cursor:pointer; font-weight:bold; transition:0.3s;}
+    .right-panel button:hover{background:#f4f4f4;}
+    .extra-links{font-size:14px; margin-top:15px; text-align:center;}
+    .extra-links a{color:#fff; margin:0 8px; text-decoration:underline;}
+
+    /* Footer */
+    footer{background:#fff; text-align:center; padding:10px; color:#555; font-size:13px; box-shadow:0 -2px 6px rgba(0,0,0,0.1);}
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="c:/Users/Admin/Downloads/4th_logo-removebg-preview.png" alt="DigiKraft Logo">
+      <h1>DigiKraft</h1>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="home.html">Home</a></li>
+        <li><a href="features.html">Features</a></li>
+        <li><a href="loginpage.html" >Login</a></li>
+        <li><a href="registerpage.html">Register</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Main Login Box -->
+  <div class="login-wrapper">
+    <div class="login-container">
+
+      <!-- Left Panel -->
+      <div class="left-panel">
+        <img src="c:/Users/Admin/Downloads/Capture-removebg-preview.png" alt="DigiKraft Logo">
+        <h2>Welcome Back!</h2>
+        <p>Login to access your secure files on DigiKraft.</p>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="right-panel">
+        <h2>User Login</h2>
+        <form id="loginForm">
+          <div class="icon-input">
+            <input type="email" id="email" placeholder="Your Email" required>
+            <i class="fa fa-envelope"></i>
+          </div>
+          <div class="icon-input">
+            <input type="password" id="password" placeholder="Password" required>
+            <i class="fa fa-lock"></i>
+          </div>
+          <button type="submit">Login</button>
+        </form>
+        <div class="extra-links">
+          <a href="forgetpage.html">Forgot Password?</a> |
+          <a href="registerpage.html">Register</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>&copy; 2025 DigiKraft. All Rights Reserved.</footer>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    fetch("http://127.0.0.1:5000/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        email: document.getElementById("email").value,
+        password: document.getElementById("password").value
+      })
+    })
+    .then(res => res.json())
+    .then(data => {
+      if (data.message === "Login Successful") {
+          // SweetAlert2 success popup
+          Swal.fire({
+            title: "Welcome Back!",
+            text: "Login Successful 🎉",
+            icon: "success",
+            confirmButtonText: "Go to Dashboard",
+            confirmButtonColor: "#f9a825",
+            backdrop: `rgba(0,0,0,0.4)`
+          }).then(() => {
+              // save email in session storage
+              sessionStorage.setItem("userEmail", document.getElementById("email").value);
+              // redirect
+              window.location.href = "mainhome.html";  
+          });
+      } else {
+          //  Error alert
+          Swal.fire({
+            icon: "error",
+            title: "Oops...",
+            text: data.message,
+            confirmButtonColor: "#d33"
+          });
+      }
+    })
+    .catch(err => {
+        console.error(err);
+        Swal.fire({
+          icon: "error",
+          title: "Server Error",
+          text: "Please try again later."
+        });
+    });
+});
+</script>
+
+</body>
+</html>
